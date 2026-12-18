@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "百度网盘视频批量转文稿 / 清单体",
+  "version": "1.0.0",
+  "description": "百度网盘目录页：批量把视频转写为 .doc，或把转写原文发送到 Qwen 会话生成清单体",
+  "permissions": ["tabs", "scripting", "storage", "clipboardRead", "clipboardWrite"],
+  "host_permissions": [
+    "https://pan.baidu.com/*",
+    "https://chat.qwen.ai/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://pan.baidu.com/*", "https://chat.qwen.ai/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "百度网盘视频批量转文稿 / 清单体"
+  }
+}
